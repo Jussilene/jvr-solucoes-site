@@ -1,20 +1,24 @@
-import { ContactBand } from "@/components/site/Blocks"
+import ContactBand from "@/components/site/ContactBand"
 import PageHeader from "@/components/site/PageHeader"
 import ProductGrid from "@/components/site/ProductGrid"
+import { productSections } from "@/content/products"
 
 export default function Produtos() {
   return (
     <>
-      <PageHeader title="JVR Products" stage={2}>
-        Soluções próprias da JVR, criadas a partir de problemas concretos da rotina financeira e fiscal das empresas brasileiras.
+      <PageHeader title="Produtos JVR" stage={2}>
+        Soluções próprias, criadas a partir de problemas concretos da rotina financeira e fiscal das empresas brasileiras.
       </PageHeader>
-      <section className="section border-t border-white/10 bg-abyss">
-        <div className="wrap">
-          <h2 className="title mb-12 lg:mb-16">Conheça cada solução e experimente a demonstração.</h2>
-          <ProductGrid />
-        </div>
-      </section>
-      <ContactBand necessidade="Interesse em produto próprio" />
+      {productSections.map((s) => (
+        <section key={s.id} id={s.id} className="ambient-deep section border-t border-white/10">
+          <div className="wrap">
+            <h2 className="title">{s.title}</h2>
+            <p className="lead mb-12 mt-5 text-soft lg:mb-16">{s.text}</p>
+            <ProductGrid items={s.items} />
+          </div>
+        </section>
+      ))}
+      <ContactBand necessidade="Outra necessidade" assunto="Produtos JVR" />
     </>
   )
 }

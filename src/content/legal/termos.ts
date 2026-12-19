@@ -3,7 +3,7 @@ import type { LegalDoc } from "./types"
 export const termos: LegalDoc = {
   title: "Termos de Uso",
   intro: "Condições de acesso e utilização do site institucional da JVR Soluções Inteligentes.",
-  version: "2.0",
+  version: "2.1",
   updatedAt: "19/12/2026",
   sections: [
     {
@@ -85,6 +85,23 @@ export const termos: LegalDoc = {
         "As demonstrações ilustram possibilidades e não garantem que uma solução contratada terá as mesmas telas, funções ou resultados.",
         "O usuário não deve inserir dados pessoais, bancários ou confidenciais em ambientes de demonstração.",
       ],
+    },
+    {
+      id: "propostas",
+      title: "Propostas comerciais e contratos",
+      clauses: [
+        "O envio de um pedido pelo site não cria contrato nem obriga as partes a contratar. A JVR pode solicitar mais informações ou informar que não atenderá a demanda.",
+        {
+          text: "Serão definidos em proposta e contrato específicos, conforme cada projeto:",
+          items: ["escopo e critérios de entrega;", "valores, pagamentos e prazos;", "manutenção, suporte e níveis de serviço (SLA);", "licenças e propriedade do código-fonte;", "confidencialidade e tratamento de dados pessoais."],
+        },
+        "Estes Termos regulam o uso do site e não substituem o contrato de prestação de serviços.",
+      ],
+    },
+    {
+      id: "confidencialidade",
+      title: "Confidencialidade",
+      clauses: ["O formulário e os canais públicos não devem ser usados para enviar segredos de negócio, credenciais ou documentos sigilosos. Se essas informações forem necessárias, as partes combinarão antes a forma de envio e as regras de sigilo."],
     },
     {
       id: "informacoes",

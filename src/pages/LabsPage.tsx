@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { ContactBand } from "@/components/site/Blocks"
+import ContactBand from "@/components/site/ContactBand"
 import Labs from "@/components/site/Labs"
 import PageHeader from "@/components/site/PageHeader"
 
@@ -21,19 +21,19 @@ export default function LabsPage() {
           <Labs />
         </div>
       </section>
-      <section className="section bg-paper text-ink">
+      <section className="section ambient">
         <div className="wrap">
           <h2 className="title">O que você está vendo</h2>
           <dl className="mt-12 grid gap-10 md:grid-cols-3">
             {notes.map((n) => (
-              <div key={n.title} className="border-t-2 border-cobalt pt-5">
+              <div key={n.title} className="border-t-2 border-gold pt-5">
                 <dt className="text-xl font-medium">{n.title}</dt>
-                <dd className="mt-2 leading-relaxed text-slate">{n.text}</dd>
+                <dd className="mt-2 leading-relaxed text-soft">{n.text}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-12 max-w-2xl text-lg leading-relaxed text-slate">
-            Estas demonstrações ilustram ideias presentes nos <Link to="/produtos" className="font-medium text-cobalt underline underline-offset-4">produtos da JVR</Link>.
+          <p className="mt-12 max-w-2xl text-lg leading-relaxed text-soft">
+            Estas demonstrações ilustram ideias presentes nos <Link to="/produtos" className="font-medium text-gold underline underline-offset-4">produtos da JVR</Link>.
           </p>
         </div>
       </section>

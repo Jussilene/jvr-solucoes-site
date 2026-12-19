@@ -21,6 +21,8 @@ const CSP = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
+  "frame-src 'none'",
+  "upgrade-insecure-requests",
 ].join("; ")
 
 /** Gera um HTML por rota, com título, descrição e endereço próprios, além de 404, sitemap e robots. */

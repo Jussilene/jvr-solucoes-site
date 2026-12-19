@@ -14,7 +14,7 @@ const notFound = page("Página não encontrada", "O endereço acessado não exis
 
 export const seo: Record<string, Seo> = {
   "/": { title: `${BRAND} | Engenharia de software, IA e automação`, description: "Empresa brasileira de tecnologia. Desenvolvemos sistemas, automações e soluções de inteligência artificial sob medida para empresas." },
-  "/solucoes": page("Soluções", "Engenharia de software, inteligência artificial, automação, integrações, dados, MVPs e experiências digitais sob medida."),
+  "/solucoes": page("Soluções", "Inteligência artificial, agentes, automação, bots, extensões, integrações, dashboards, planilhas, sistemas, MVPs e sites sob medida."),
   ...Object.fromEntries(solutions.map((s) => [`/solucoes/${s.slug}`, page(s.name, s.summary)])),
   "/produtos": page("Produtos", "Soluções próprias da JVR para conciliação bancária, fornecedores, notas de serviço e análise de custos."),
   ...Object.fromEntries(products.map((p) => [`/produtos/${p.slug}`, page(p.name, p.description)])),
@@ -30,7 +30,9 @@ export const seo: Record<string, Seo> = {
   "/cookies": page("Política de Cookies", "Situação do uso de cookies no site da JVR e como gerenciar preferências."),
   "/ia-responsavel": page("Uso Responsável de IA", "Princípios, limites e supervisão humana no uso de inteligência artificial pela JVR."),
   "/contratacao": page("Condições de Contratação", "Condições gerais para projetos e serviços de tecnologia contratados com a JVR."),
-  "/confidencialidade": page("Confidencialidade e Propriedade Intelectual", "Como tratamos informações confidenciais, código-fonte e propriedade intelectual."),
+  "/seguranca": page("Segurança da Informação", "Medidas de segurança deste site e critérios considerados nos projetos da JVR."),
+  "/confidencialidade": page("Confidencialidade", "Como a JVR trata informações confidenciais antes, durante e depois de um projeto."),
+  "/propriedade-intelectual": page("Propriedade Intelectual", "Titularidade, licenças, código-fonte e uso de marcas no relacionamento com a JVR."),
   "/vulnerabilidades": page("Comunicação de Vulnerabilidades", "Como comunicar com responsabilidade uma possível falha de segurança no site da JVR."),
 }
 

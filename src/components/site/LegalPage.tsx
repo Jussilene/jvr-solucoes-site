@@ -9,7 +9,9 @@ const others: [string, string][] = [
   ["/cookies", "Política de Cookies"],
   ["/ia-responsavel", "Uso Responsável de IA"],
   ["/contratacao", "Condições de Contratação"],
-  ["/confidencialidade", "Confidencialidade e PI"],
+  ["/seguranca", "Segurança da Informação"],
+  ["/confidencialidade", "Confidencialidade"],
+  ["/propriedade-intelectual", "Propriedade Intelectual"],
   ["/vulnerabilidades", "Comunicação de Vulnerabilidades"],
 ]
 

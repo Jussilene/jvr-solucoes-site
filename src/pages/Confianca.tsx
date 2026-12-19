@@ -5,9 +5,9 @@ import { trustTopics, type ControlState } from "@/content/trust"
 import { cn } from "@/lib/utils"
 
 const look: Record<ControlState, string> = {
-  "Em prática neste site": "bg-[#d9efe3] text-[#124a33]",
-  "Definido em cada contrato": "bg-[#dfe8f6] text-[#1c3f74]",
-  "Planejado": "bg-[#fbe9c0] text-[#5b3f04]",
+  "Em prática neste site": "bg-[#174646] text-[#a2ecc7]",
+  "Definido em cada contrato": "bg-[#1d3f7d] text-[#cfe2ff]",
+  "Planejado": "bg-[#4d3b16] text-[#ffd77e]",
 }
 
 const documents = [
@@ -16,7 +16,10 @@ const documents = [
   { to: "/cookies", title: "Política de Cookies", text: "Situação atual e preferências." },
   { to: "/ia-responsavel", title: "Uso Responsável de IA", text: "Limites, supervisão e transparência." },
   { to: "/contratacao", title: "Condições de Contratação", text: "Da proposta ao encerramento de um projeto." },
-  { to: "/confidencialidade", title: "Confidencialidade e PI", text: "Sigilo, código-fonte e direitos sobre a solução." },
+  { to: "/seguranca", title: "Segurança da Informação", text: "Medidas deste site e critérios para os projetos." },
+  { to: "/confidencialidade", title: "Confidencialidade", text: "Cuidados com informações antes e durante um projeto." },
+  { to: "/propriedade-intelectual", title: "Propriedade Intelectual", text: "Titularidade, licenças e código-fonte." },
+  { to: "/privacidade#canal", title: "Canal de Privacidade", text: "Pedidos e dúvidas sobre dados pessoais." },
   { to: "/vulnerabilidades", title: "Comunicação de Vulnerabilidades", text: "Como relatar uma falha com responsabilidade." },
 ]
 
@@ -28,15 +31,15 @@ export default function Confianca() {
         <div className="mt-7 text-base"><HttpsSeal /></div>
       </PageHeader>
 
-      <section className="section bg-paper text-ink">
+      <section className="section ambient">
         <div className="wrap">
           <h2 className="title">Segurança, privacidade e uso de tecnologia</h2>
           <div className="mt-12 lg:mt-16">
             {trustTopics.map((topic) => (
-              <section key={topic.id} id={topic.id} className="grid gap-6 border-t border-line py-9 lg:grid-cols-[.7fr_1fr] lg:gap-16 lg:py-11">
+              <section key={topic.id} id={topic.id} className="grid gap-6 border-t border-white/15 py-9 lg:grid-cols-[.7fr_1fr] lg:gap-16 lg:py-11">
                 <div>
                   <h3 className="text-2xl font-medium tracking-[-.015em]">{topic.title}</h3>
-                  <p className="mt-2 leading-relaxed text-slate">{topic.text}</p>
+                  <p className="mt-2 leading-relaxed text-soft">{topic.text}</p>
                 </div>
                 <ul className="space-y-4">
                   {topic.controls.map((c) => (

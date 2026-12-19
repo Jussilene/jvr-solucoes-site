@@ -4,7 +4,7 @@ import type { LegalDoc } from "./types"
 export const privacidade: LegalDoc = {
   title: "Política de Privacidade",
   intro: "Quais dados pessoais tratamos neste site, por que fazemos isso e como você pode exercer os seus direitos.",
-  version: "2.0",
+  version: "2.1",
   updatedAt: "19/12/2026",
   sections: [
     {
@@ -23,9 +23,9 @@ export const privacidade: LegalDoc = {
         {
           text: "Podemos tratar:",
           items: [
-            "identificação e contato: nome, e-mail e, se informado, telefone;",
-            "dados profissionais: empresa e segmento, se informados;",
-            "conteúdo da mensagem: necessidade, problema, processo atual, resultado esperado, prazo e investimento, conforme preenchidos;",
+            "identificação e contato: nome, e-mail e telefone ou WhatsApp;",
+            "dados profissionais: nome da empresa e segmento de atuação;",
+            "conteúdo do pedido: solução desejada, descrição do problema e, se informados, sistemas utilizados, prazo e faixa de investimento;",
             "dados técnicos de conexão, como endereço IP e data de acesso, registrados pelos fornecedores de hospedagem e envio.",
           ],
         },
@@ -33,10 +33,19 @@ export const privacidade: LegalDoc = {
       ],
     },
     {
+      id: "origem",
+      title: "Origem dos dados",
+      clauses: [
+        "Os dados de contato são fornecidos por você no formulário, por e-mail ou pelo WhatsApp. Os dados técnicos são gerados pela conexão com os serviços de hospedagem e envio.",
+        "Este site não compra nem obtém listas de contatos de terceiros.",
+      ],
+    },
+    {
       id: "formularios",
       title: "Formulário de contato",
       clauses: [
-        "Os campos obrigatórios são os necessários para identificar o pedido e responder. Os demais são opcionais e estão identificados. O telefone só é exigido quando você escolhe ser atendido por ele ou pelo WhatsApp.",
+        "Os campos obrigatórios servem para identificar o pedido e responder. Sistemas utilizados, prazo e faixa de investimento são opcionais. Quem preferir pode escrever diretamente para o e-mail da JVR, com as informações que desejar.",
+        "Antes do envio, pedimos que você confirme a leitura desta Política. Essa confirmação registra ciência e não é um consentimento genérico para outros usos dos dados.",
         "Ao enviar o formulário, o conteúdo é transmitido ao serviço EmailJS, que o encaminha à caixa de e-mail da JVR.",
       ],
     },
@@ -106,7 +115,7 @@ export const privacidade: LegalDoc = {
     {
       id: "transferencia-internacional",
       title: "Transferência internacional",
-      clauses: ["Os fornecedores citados podem armazenar ou processar dados fora do Brasil. Nesses casos, a transferência deve observar as hipóteses e garantias previstas nos artigos 33 a 36 da LGPD e nas normas da Autoridade Nacional de Proteção de Dados (ANPD)."],
+      clauses: ["Os fornecedores citados podem armazenar ou processar dados fora do Brasil. Nesses casos, a transferência deve observar as hipóteses e garantias previstas nos artigos 33 a 36 da LGPD e nas normas da Agência Nacional de Proteção de Dados (ANPD)."],
     },
     {
       id: "armazenamento",
@@ -158,7 +167,7 @@ export const privacidade: LegalDoc = {
     {
       id: "incidentes",
       title: "Incidentes",
-      clauses: ["Se um incidente puder causar risco ou dano relevante aos titulares, a JVR avaliará as medidas cabíveis e fará as comunicações previstas no art. 48 da LGPD e nas normas da ANPD."],
+      clauses: ["Se um incidente puder causar risco ou dano relevante aos titulares, a JVR avaliará as medidas cabíveis e fará as comunicações previstas no art. 48 da LGPD e na Resolução CD/ANPD nº 15/2024, nos prazos aplicáveis."],
     },
     {
       id: "menores",

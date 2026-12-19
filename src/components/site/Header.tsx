@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { ChevronDown, Menu, X } from "lucide-react"
 import { Link, NavLink, useLocation } from "react-router-dom"
 import Logo from "@/components/site/Logo"
-import { products } from "@/content/products"
+import { productSections } from "@/content/products"
 import { groups, solutions } from "@/content/solutions"
 import { cn } from "@/lib/utils"
 
@@ -24,8 +24,9 @@ const menu: MenuItem[] = [
     to: "/produtos",
     label: "Produtos",
     all: "Ver todos os produtos",
-    columns: [0, 1].map((half) => ({
-      entries: products.filter((_, i) => i % 2 === half).map((p) => ({ to: `/produtos/${p.slug}`, label: p.name, text: p.category })),
+    columns: productSections.map((section) => ({
+      title: section.title,
+      entries: section.items.map((p) => ({ to: `/produtos/${p.slug}`, label: p.name, text: p.category })),
     })),
   },
   { to: "/projetos", label: "Projetos" },
@@ -37,15 +38,15 @@ const menu: MenuItem[] = [
     columns: [
       {
         entries: [
-          { to: "/empresa#sobre", label: "Sobre a JVR", text: "Quem somos e como atuamos" },
-          { to: "/empresa#missao", label: "Missão", text: "O que fazemos todos os dias" },
-          { to: "/empresa#visao", label: "Visão", text: "Onde queremos chegar" },
+          { to: "/empresa#sobre", label: "Quem Somos", text: "A empresa e a forma de atuar" },
+          { to: "/empresa#proposito", label: "Propósito", text: "Por que fazemos o que fazemos" },
+          { to: "/empresa#missao", label: "Missão, Visão e Valores", text: "O que orienta nossas decisões" },
         ],
       },
       {
         entries: [
-          { to: "/empresa#valores", label: "Valores", text: "O que orienta nossas decisões" },
-          { to: "/empresa#metodologia", label: "Metodologia", text: "As seis etapas de um projeto" },
+          { to: "/empresa#metodologia", label: "Metodologia", text: "As sete etapas de um projeto" },
+          { to: "/empresa#tecnologias", label: "Tecnologias", text: "Ferramentas em uso e em estudo" },
           { to: "/central-de-confianca", label: "Segurança e Privacidade", text: "Central de Confiança da JVR" },
         ],
       },
@@ -152,7 +153,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link to="/contato" className="btn btn-outline hidden !min-h-0 whitespace-nowrap !px-4 !py-2.5 text-[15px] sm:inline-flex">
+          <Link to="/contato" className="btn btn-gold hidden !min-h-0 whitespace-nowrap !px-4 !py-2.5 text-[15px] sm:inline-flex">
             Conte-nos seu desafio
           </Link>
           <button
@@ -172,9 +173,9 @@ export default function Header() {
 
       <div id="menu-painel" className="absolute inset-x-0 top-full hidden lg:block">
         {current && !mobile && (
-          <div className="drop border-b border-white/10 bg-navy shadow-panel">
+          <div className="drop border-b border-white/10 bg-navy/95 shadow-panel backdrop-blur-xl">
             <div className="wrap max-h-[calc(100dvh-5rem)] overflow-y-auto pb-9 pt-7">
-              <div className={cn("grid gap-x-12", current.columns!.length === 3 ? "grid-cols-3" : "max-w-4xl grid-cols-2")}>
+              <div className={cn("grid gap-x-12", ["max-w-2xl grid-cols-1", "max-w-4xl grid-cols-2", "grid-cols-3"][Math.min(current.columns!.length, 3) - 1])}>
                 {current.columns!.map((column, i) => (
                   <div key={column.title ?? i}>
                     {column.title && <p className="mb-2 text-sm text-soft">{column.title}</p>}
@@ -183,7 +184,7 @@ export default function Header() {
                         <li key={entry.to} className="border-t border-white/10">
                           <Link to={entry.to} onClick={close} className="group block py-3.5">
                             <span className="font-medium transition-colors group-hover:text-gold">{entry.label}</span>
-                            {entry.text && <span className="mt-0.5 block text-sm leading-snug text-soft">{entry.text}</span>}
+                            {entry.text && current.to !== "/solucoes" && <span className="mt-0.5 block text-sm leading-snug text-soft">{entry.text}</span>}
                           </Link>
                         </li>
                       ))}

@@ -1,15 +1,18 @@
-/** Opções do campo "Tipo de necessidade" do formulário. */
+/** Opções do campo "Tipo de solução" do formulário. */
 export const needs = [
+  "Agentes de IA",
   "Automação",
-  "Inteligência artificial",
-  "Sistema personalizado",
-  "Integração",
-  "Extensão ou bot",
-  "Dashboard",
+  "Bots",
+  "Extensões",
+  "Integrações",
+  "Dashboards",
+  "Planilhas inteligentes",
+  "Sistemas personalizados",
   "MVP",
-  "Site ou plataforma",
-  "Interesse em produto próprio",
-  "Ainda não sei qual solução preciso",
+  "Sites",
+  "Análise de dados",
+  "Consultoria",
+  "Outra necessidade",
 ] as const
 
 export type Need = (typeof needs)[number]

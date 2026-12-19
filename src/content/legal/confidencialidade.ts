@@ -1,9 +1,9 @@
 import type { LegalDoc } from "./types"
 
 export const confidencialidade: LegalDoc = {
-  title: "Confidencialidade e PI",
-  intro: "Diretrizes para informações confidenciais, código-fonte e propriedade intelectual no relacionamento com a JVR.",
-  version: "1.0",
+  title: "Confidencialidade",
+  intro: "Como informações confidenciais e dados devem ser tratados antes, durante e depois de um projeto.",
+  version: "1.1",
   updatedAt: "19/12/2026",
   sections: [
     {
@@ -42,23 +42,17 @@ export const confidencialidade: LegalDoc = {
       ],
     },
     {
+      id: "dados-pessoais",
+      title: "Dados pessoais",
+      clauses: [
+        "Quando o projeto envolver dados pessoais, o contrato define a finalidade, os papéis das partes, os acessos, os fornecedores e o destino dos dados ao término.",
+        "Testes devem usar dados fictícios ou anonimizados sempre que possível.",
+      ],
+    },
+    {
       id: "excecoes",
       title: "Divulgação obrigatória",
       clauses: ["A divulgação pode ocorrer quando exigida por lei ou autoridade competente, limitada ao necessário e com aviso prévio à outra parte quando permitido."],
-    },
-    {
-      id: "preexistente",
-      title: "Propriedade intelectual preexistente",
-      clauses: ["Marcas, conteúdos, sistemas, métodos e códigos existentes antes do projeto permanecem com os respectivos titulares. O uso no projeto não transfere a titularidade."],
-    },
-    {
-      id: "codigo",
-      title: "Código e componentes",
-      clauses: [
-        "A titularidade e a licença do código desenvolvido são definidas no contrato de cada projeto.",
-        "Componentes reutilizáveis da JVR devem ser identificados quando isso for relevante para os direitos de uso do cliente.",
-        "Bibliotecas de terceiros e de código aberto permanecem sujeitas às suas licenças.",
-      ],
     },
     {
       id: "portfolio",
@@ -76,12 +70,15 @@ export const confidencialidade: LegalDoc = {
     {
       id: "acordos",
       title: "Acordos específicos",
-      clauses: ["Este documento apresenta diretrizes gerais e não substitui contrato ou NDA. Havendo acordo específico, ele prevalece."],
+      clauses: [
+        "NDA, contrato de serviços e acordo de tratamento de dados são elaborados conforme a necessidade de cada projeto. Este site não disponibiliza modelos assinados ou padronizados desses documentos.",
+        "Este documento apresenta diretrizes gerais. Havendo acordo específico, ele prevalece.",
+      ],
     },
     {
       id: "contato",
       title: "Contato",
-      clauses: ["Pedidos relacionados a confidencialidade, portfólio ou propriedade intelectual podem ser enviados para jvr.solucoes8@gmail.com."],
+      clauses: ["Pedidos relacionados a confidencialidade ou portfólio podem ser enviados para jvr.solucoes8@gmail.com."],
     },
   ],
 }

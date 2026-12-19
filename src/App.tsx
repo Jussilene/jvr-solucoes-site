@@ -1,5 +1,5 @@
 import { lazy } from "react"
-import { Route, Routes } from "react-router-dom"
+import { Navigate, Route, Routes } from "react-router-dom"
 import Layout from "./Layout"
 import Home from "./pages/Home"
 
@@ -21,6 +21,8 @@ const UsoDeIA = lazy(() => import("./pages/UsoDeIA"))
 const Contratacao = lazy(() => import("./pages/Contratacao"))
 const Confidencialidade = lazy(() => import("./pages/Confidencialidade"))
 const Vulnerabilidades = lazy(() => import("./pages/Vulnerabilidades"))
+const Seguranca = lazy(() => import("./pages/Seguranca"))
+const Propriedade = lazy(() => import("./pages/Propriedade"))
 const NaoEncontrada = lazy(() => import("./pages/NaoEncontrada"))
 
 /** Ao criar uma rota, registre também o título e a descrição em src/content/seo.ts. */
@@ -30,6 +32,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/solucoes" element={<Solucoes />} />
+        <Route path="/solucoes/extensoes-e-bots" element={<Navigate to="/solucoes/extensoes-de-navegador" replace />} />
         <Route path="/solucoes/:slug" element={<Solucao />} />
         <Route path="/produtos" element={<Produtos />} />
         <Route path="/produtos/:slug" element={<Produto />} />
@@ -47,6 +50,8 @@ export default function App() {
         <Route path="/contratacao" element={<Contratacao />} />
         <Route path="/confidencialidade" element={<Confidencialidade />} />
         <Route path="/vulnerabilidades" element={<Vulnerabilidades />} />
+        <Route path="/seguranca" element={<Seguranca />} />
+        <Route path="/propriedade-intelectual" element={<Propriedade />} />
         <Route path="*" element={<NaoEncontrada />} />
       </Route>
     </Routes>

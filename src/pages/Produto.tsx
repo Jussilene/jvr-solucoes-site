@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom"
-import { ContactBand } from "@/components/site/Blocks"
+import ContactBand from "@/components/site/ContactBand"
 import { DemoPanel } from "@/components/site/Labs"
 import PageHeader from "@/components/site/PageHeader"
 import { StatusTag } from "@/components/site/ProductGrid"
@@ -8,7 +8,7 @@ import { products } from "@/content/products"
 import { contactLink } from "@/lib/contact"
 import NaoEncontrada from "@/pages/NaoEncontrada"
 
-const interest = "Interesse em produto próprio"
+const interest = "Outra necessidade"
 
 export default function Produto() {
   const { slug } = useParams()
@@ -41,23 +41,23 @@ export default function Produto() {
         </section>
       )}
 
-      <section className="section bg-paper text-ink">
+      <section className="section ambient">
         <div className="wrap">
           <h2 className="title">{product.problem}</h2>
           <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-2 lg:gap-20">
             <div>
               <h3 className="text-2xl font-medium">Funcionalidades previstas</h3>
-              <ul className="mt-5 border-t border-line text-lg">{product.features.map((f) => <li key={f} className="border-b border-line py-4">{f}</li>)}</ul>
+              <ul className="mt-5 border-t border-white/15 text-lg">{product.features.map((f) => <li key={f} className="border-b border-white/15 py-4">{f}</li>)}</ul>
             </div>
             <div>
               <h3 className="text-2xl font-medium">Benefícios esperados</h3>
-              <ul className="mt-5 border-t border-line text-lg">{product.benefits.map((b) => <li key={b} className="border-b border-line py-4">{b}</li>)}</ul>
+              <ul className="mt-5 border-t border-white/15 text-lg">{product.benefits.map((b) => <li key={b} className="border-b border-white/15 py-4">{b}</li>)}</ul>
             </div>
           </div>
-          {product.technologies && <p className="mt-12 text-lg text-slate">Tecnologias: {product.technologies.join(", ")}.</p>}
+          {product.technologies && <p className="mt-12 text-lg text-soft">Tecnologias: {product.technologies.join(", ")}.</p>}
           {product.screenshots && (
             <div className="mt-14 grid gap-8 md:grid-cols-2">
-              {product.screenshots.map((s) => <img key={s.src} {...s} loading="lazy" className="w-full rounded-xl border border-line" />)}
+              {product.screenshots.map((s) => <img key={s.src} {...s} loading="lazy" className="w-full rounded-xl border border-white/15" />)}
             </div>
           )}
         </div>

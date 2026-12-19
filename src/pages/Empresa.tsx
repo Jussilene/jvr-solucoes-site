@@ -1,8 +1,7 @@
-import { ArrowRight } from "lucide-react"
-import { Link } from "react-router-dom"
-import { ContactBand, Timeline } from "@/components/site/Blocks"
+import ContactBand from "@/components/site/ContactBand"
 import PageHeader from "@/components/site/PageHeader"
-import { about, commitment, leadership, mission, purpose, strengths, technologies, values, vision } from "@/content/company"
+import { Method, Strengths, TechMap, Trust } from "@/components/site/Sections"
+import { about, commitment, leadership, mission, purpose, values, vision } from "@/content/company"
 
 export default function Empresa() {
   return (
@@ -11,7 +10,7 @@ export default function Empresa() {
         Uma empresa brasileira de tecnologia que parte do problema para chegar à solução.
       </PageHeader>
 
-      <section id="sobre" className="section bg-paper text-ink">
+      <section id="sobre" className="section ambient">
         <div className="wrap grid gap-10 lg:grid-cols-[.5fr_1fr] lg:gap-16">
           <h2 className="title">Quem somos</h2>
           <div className="space-y-6 text-xl leading-relaxed lg:text-2xl lg:leading-relaxed">
@@ -20,7 +19,7 @@ export default function Empresa() {
         </div>
       </section>
 
-      <section className="section bg-abyss">
+      <section id="proposito" className="section ambient-deep">
         <div className="wrap">
           <h2 className="text-xl font-medium text-gold">Propósito</h2>
           <p className="title mt-4 !max-w-5xl">{purpose}</p>
@@ -47,24 +46,11 @@ export default function Empresa() {
         </div>
       </section>
 
-      <section id="diferenciais" className="section bg-paper text-ink">
-        <div className="wrap">
-          <h2 className="title">O que você encontra ao trabalhar conosco</h2>
-          <dl className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-14">
-            {strengths.map((s) => (
-              <div key={s.title}>
-                <dt className="text-xl font-medium leading-snug">{s.title}</dt>
-                <dd className="mt-2 leading-relaxed text-slate">{s.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <Timeline />
+      <Strengths />
+      <Method />
 
       {leadership.length > 0 && (
-        <section id="lideranca" className="section bg-paper text-ink">
+        <section id="lideranca" className="section ambient">
           <div className="wrap">
             <h2 className="title">Liderança</h2>
             <ul className="mt-12 grid gap-12 md:grid-cols-2">
@@ -72,7 +58,7 @@ export default function Empresa() {
                 <li key={p.name}>
                   {p.photo && <img src={p.photo} alt={p.name} loading="lazy" className="mb-5 aspect-[4/3] w-full rounded-xl object-cover" />}
                   <h3 className="text-2xl font-medium">{p.name}</h3>
-                  <p className="text-slate">{p.role}</p>
+                  <p className="text-soft">{p.role}</p>
                   <p className="mt-3 leading-relaxed">{p.bio}</p>
                 </li>
               ))}
@@ -81,26 +67,8 @@ export default function Empresa() {
         </section>
       )}
 
-      <section id="tecnologias" className="section border-t border-white/10 bg-abyss">
-        <div className="wrap grid gap-12 lg:grid-cols-[.7fr_1fr] lg:gap-16">
-          <div>
-            <h2 className="title">Tecnologias</h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-soft">Estas são as tecnologias em uso neste site. Em cada projeto, a escolha depende do problema, dos sistemas existentes e do orçamento.</p>
-            <Link to="/central-de-confianca" className="link mt-6 text-gold">
-              Como tratamos segurança e privacidade
-              <ArrowRight className="go" aria-hidden="true" />
-            </Link>
-          </div>
-          <dl className="border-t border-white/15">
-            {technologies.map((t) => (
-              <div key={t.area} className="grid gap-1 border-b border-white/15 py-5 sm:grid-cols-[.6fr_1fr]">
-                <dt className="text-soft">{t.area}</dt>
-                <dd className="text-lg">{t.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <TechMap />
+      <Trust />
       <ContactBand />
     </>
   )

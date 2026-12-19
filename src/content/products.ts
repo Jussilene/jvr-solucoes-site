@@ -66,3 +66,12 @@ export const products: Product[] = [
     lab: "custos",
   },
 ]
+
+/** Seções da página e do menu. Uma situação só aparece quando existe produto nela. */
+export const productSections = [
+  { id: "disponiveis", status: ["Disponível"], title: "Soluções disponíveis", text: "Produtos que já podem ser contratados." },
+  { id: "em-desenvolvimento", status: ["Em desenvolvimento", "Em breve"], title: "Produtos em desenvolvimento", text: "Soluções em construção pela JVR." },
+  { id: "demonstracoes", status: ["Demonstração"], title: "Demonstrações disponíveis", text: "Conheça a proposta de cada solução e experimente uma simulação com dados fictícios." },
+]
+  .map((section) => ({ ...section, items: products.filter((p) => section.status.includes(p.status)) }))
+  .filter((section) => section.items.length > 0)

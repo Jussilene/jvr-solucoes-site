@@ -97,7 +97,7 @@ export default function Story() {
             <h2 className="display">{group.title}</h2>
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-soft lg:mt-6 lg:text-xl">{group.text}</p>
             <ul className="mt-5 border-t border-white/15 lg:mt-9">
-              {solutions.filter((s) => s.group === group.id).map((s) => (
+              {solutions.filter((s) => s.opening && s.group === group.id).map((s) => (
                 <li key={s.slug} className="border-b border-white/15">
                   <Link to={`/solucoes/${s.slug}`} className="group flex items-center justify-between gap-4 py-3 font-medium transition-colors hover:text-gold lg:py-4 lg:text-lg">
                     {s.name}

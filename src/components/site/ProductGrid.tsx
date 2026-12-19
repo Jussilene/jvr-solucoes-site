@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react"
 import { Link } from "react-router-dom"
 import { demos } from "@/content/labs"
 import { products, type Product, type ProductStatus } from "@/content/products"
+import { followPointer } from "@/lib/glow"
 import { cn } from "@/lib/utils"
 
 const look: Record<ProductStatus, string> = {
@@ -33,13 +34,14 @@ function Preview({ product }: { product: Product }) {
 }
 
 /** Composição alternada: um cartão largo e um estreito por linha. */
-export default function ProductGrid() {
+export default function ProductGrid({ items = products }: { items?: Product[] }) {
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
-      {products.map((p, i) => {
+    <div onPointerMove={followPointer} className="grid gap-5 lg:grid-cols-12">
+      {items.map((p, i) => {
         const wide = i % 4 === 0 || i % 4 === 3
         return (
-          <Link key={p.slug} to={`/produtos/${p.slug}`} className={cn("card rise group flex flex-col overflow-hidden", wide ? "lg:col-span-7" : "lg:col-span-5")}>
+          <div key={p.slug} className={cn("rise", wide ? "lg:col-span-7" : "lg:col-span-5")}>
+          <Link to={`/produtos/${p.slug}`} className="card group flex h-full flex-col overflow-hidden">
             <div className="flex-1 p-6 sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-soft">
                 {p.category}
@@ -54,6 +56,7 @@ export default function ProductGrid() {
             </div>
             <div className="px-6 sm:px-9"><Preview product={p} /></div>
           </Link>
+          </div>
         )
       })}
     </div>

@@ -170,26 +170,70 @@
     @apply translate-x-1;
   }
 
-  /* Superfície elevada sobre fundo escuro */
+  /* Superfície elevada: vidro discreto, com borda que acende sob o ponteiro (veja lib/glow.ts) */
   .card {
-    @apply rounded-xl border border-white/10 bg-surface text-white transition-colors duration-200;
+    @apply relative rounded-xl border border-white/10 text-white;
+    background: linear-gradient(160deg, rgba(36, 99, 181, 0.2), rgba(20, 37, 65, 0.62) 45%, rgba(8, 15, 32, 0.8));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 28px 50px -34px rgba(0, 0, 0, 0.9);
+    transition: transform 260ms ease-out, border-color 260ms ease-out;
   }
 
-  a.card:hover {
-    @apply border-azure/60 bg-[#182c4d];
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0%), rgba(85, 153, 238, 0.2), transparent 65%);
+    transition: opacity 260ms ease-out;
+  }
+
+  a.card:hover,
+  .card:has(a:hover) {
+    border-color: rgba(85, 153, 238, 0.6);
+  }
+
+  a.card:hover::before,
+  .card:has(a:hover)::before {
+    opacity: 1;
+  }
+
+  .glass {
+    @apply border border-white/15 bg-white/[0.05] backdrop-blur-md;
+  }
+
+  /* Luz ambiente: azul vindo de um lado e um fio de dourado do outro */
+  .ambient {
+    background:
+      radial-gradient(60rem 34rem at 88% 4%, rgba(36, 99, 181, 0.3), transparent 70%),
+      radial-gradient(44rem 26rem at 2% 96%, rgba(244, 183, 61, 0.035), transparent 70%),
+      #0a142a;
+  }
+
+  .ambient-deep {
+    background:
+      radial-gradient(54rem 32rem at 10% 0%, rgba(36, 99, 181, 0.24), transparent 70%),
+      #080f20;
+  }
+
+  /* Traço luminoso entre elementos */
+  .wire {
+    background: linear-gradient(90deg, rgba(85, 153, 238, 0.15), #5599ee 45%, #f4b73d);
   }
 
   /* Campos */
   .field {
-    @apply grid content-start gap-2 text-sm font-medium text-ink;
+    @apply grid content-start gap-2 text-sm font-medium text-white;
   }
 
   .field :is(input, select, textarea) {
-    @apply w-full rounded-md border border-[#7c8ca7] bg-white px-4 py-3 text-base font-normal text-ink placeholder:text-slate;
+    @apply w-full rounded-md border border-[#6f86ab] bg-[#0b1630] px-4 py-3 text-base font-normal text-white placeholder:text-soft;
+    color-scheme: dark;
   }
 
   .field [aria-invalid="true"] {
-    @apply border-2 border-red-700;
+    @apply border-2 border-[#ff9d9d];
   }
 
   /* Malha discreta das seções escuras */
@@ -210,6 +254,13 @@
 
   .flow-pulse {
     animation: flow 2.8s linear infinite;
+  }
+
+  @media (hover: hover) and (min-width: 1024px) {
+    a.card:hover,
+    .card:has(a:hover) {
+      transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+    }
   }
 
   .hint {
