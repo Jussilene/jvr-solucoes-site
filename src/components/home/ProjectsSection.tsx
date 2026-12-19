@@ -26,14 +26,6 @@ const projects = [
     tags: ["WhatsApp", "IA", "Vendas"],
   },
   {
-    title: "Fotolog CIC — Projeto de Extensão",
-    description:
-      "Fotoblog da Cidade Industrial de Curitiba com fotos, vídeos e mapa.",
-    imageSrc: "/assets/fotolog-cic.png",
-    href: "https://jussilene.github.io/fotolog-cic/",
-    tags: ["Faculdade", "Web", "Mapa"],
-  },
-  {
     title: "FluxoNF — Landing",
     description:
       "Landing page do FluxoNF para apresentação e captação de leads.",
