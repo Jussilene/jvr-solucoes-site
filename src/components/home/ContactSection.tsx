@@ -27,9 +27,9 @@ export default function ContactSection() {
       setEmail("")
       setMessage("")
       alert("Mensagem enviada com sucesso! ✅")
-    } catch (err: any) {
+    } catch (err) {
       console.error(err)
-      alert(err?.message || "Não foi possível enviar agora. Tente novamente.")
+      alert((err as Error)?.message || "Não foi possível enviar agora. Tente novamente.")
     } finally {
       setLoading(false)
     }

@@ -67,9 +67,9 @@ export default function InterestModal({ open, onClose, productTitle }: Props) {
       setMessage("")
       onClose()
       alert("Interesse enviado com sucesso! ✅")
-    } catch (err: any) {
+    } catch (err) {
       console.error(err)
-      alert(err?.message || "Não foi possível enviar agora. Tente novamente.")
+      alert((err as Error)?.message || "Não foi possível enviar agora. Tente novamente.")
     } finally {
       setLoading(false)
     }

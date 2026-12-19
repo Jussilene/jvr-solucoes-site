@@ -95,3 +95,201 @@
     background-color: hsl(var(--brand-2));
   }
 }
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+    color-scheme: light;
+  }
+
+  :focus-visible {
+    outline: 3px solid #5599ee;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 lg:py-32;
+  }
+
+  /* Títulos */
+  .display {
+    @apply text-balance text-[2.3rem] font-medium tracking-[-0.035em] sm:text-5xl xl:text-[4.1rem];
+    line-height: 1.05;
+  }
+
+  .title {
+    @apply max-w-4xl text-balance text-[2rem] font-medium tracking-[-0.028em] sm:text-4xl lg:text-[3.25rem];
+    line-height: 1.12;
+  }
+
+  .lead {
+    @apply max-w-2xl text-lg leading-relaxed lg:text-xl lg:leading-relaxed;
+    text-wrap: pretty;
+  }
+
+  /* Botões */
+  .btn {
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-md px-6 py-3 text-center font-medium transition-[background-color,border-color,color,transform] duration-200 active:translate-y-px disabled:cursor-wait disabled:opacity-70;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-ink hover:bg-[#ffcb63];
+  }
+
+  .btn-outline {
+    @apply border border-white/35 text-white hover:border-white hover:bg-white hover:text-ink;
+  }
+
+  .btn-navy {
+    @apply bg-navy text-white hover:bg-cobalt;
+  }
+
+  .link {
+    @apply inline-flex items-center gap-2 py-1 font-medium underline-offset-4 hover:underline;
+  }
+
+  .link svg,
+  .btn svg {
+    @apply h-4 w-4 shrink-0 transition-transform duration-200;
+  }
+
+  :is(.link, .btn, .group):hover .go {
+    @apply translate-x-1;
+  }
+
+  /* Superfície elevada sobre fundo escuro */
+  .card {
+    @apply rounded-xl border border-white/10 bg-surface text-white transition-colors duration-200;
+  }
+
+  a.card:hover {
+    @apply border-azure/60 bg-[#182c4d];
+  }
+
+  /* Campos */
+  .field {
+    @apply grid content-start gap-2 text-sm font-medium text-ink;
+  }
+
+  .field :is(input, select, textarea) {
+    @apply w-full rounded-md border border-[#7c8ca7] bg-white px-4 py-3 text-base font-normal text-ink placeholder:text-slate;
+  }
+
+  .field [aria-invalid="true"] {
+    @apply border-2 border-red-700;
+  }
+
+  /* Malha discreta das seções escuras */
+  .grid-bg {
+    background-image: linear-gradient(to right, rgba(85, 153, 238, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(85, 153, 238, 0.07) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scan::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(244, 183, 61, 0.26), transparent);
+    animation: scan 620ms ease-in-out infinite;
+  }
+
+  .flow-pulse {
+    animation: flow 2.8s linear infinite;
+  }
+
+  .hint {
+    animation: hint 2.2s ease-in-out infinite;
+  }
+
+  .swap {
+    animation: swap 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .drop {
+    animation: drop 180ms ease-out;
+  }
+
+  /* Os blocos sobem de leve ao entrar na tela; o texto nunca fica escondido. */
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tilt {
+      transform: perspective(1500px) rotateX(calc(2deg + var(--rx, 0deg))) rotateY(calc(-4deg + var(--ry, 0deg)));
+      transition: transform 300ms ease-out;
+    }
+  }
+}
+
+.flow-pulse {
+  stroke-dasharray: 26 174;
+}
+
+@keyframes scan {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 200;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hint {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes swap {
+  from {
+    transform: translateY(14px);
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(44px);
+  }
+}
