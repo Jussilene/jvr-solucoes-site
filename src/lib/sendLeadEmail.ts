@@ -21,13 +21,13 @@ function repairMojibake(value?: string) {
   const trimmed = value.trim()
   if (!trimmed) return ""
 
-  if (!/[ÃÂâ]/.test(trimmed)) {
+  if (!/[ÃÂâ]/.test(trimmed) || /[\u0100-\uffff]/.test(trimmed)) {
     return trimmed
   }
 
   try {
     const bytes = Uint8Array.from(trimmed, (char) => char.charCodeAt(0))
-    const repaired = new TextDecoder("utf-8").decode(bytes).trim()
+    const repaired = new TextDecoder("utf-8", { fatal: true }).decode(bytes).trim()
     return repaired || trimmed
   } catch {
     return trimmed
@@ -83,9 +83,10 @@ export async function sendLeadEmail(payload: LeadPayload) {
   }
 
   try {
-    return await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, PUBLIC_KEY)
-  } catch (err: any) {
-    console.error("EmailJS error:", err?.status, err?.text, err)
-    throw err
+    return await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY, blockHeadless: true })
+  } catch (error) {
+    // Registra só o código do serviço, sem dados da pessoa.
+    console.error("Falha no envio do formulário", (error as { status?: number })?.status ?? "")
+    throw error
   }
 }

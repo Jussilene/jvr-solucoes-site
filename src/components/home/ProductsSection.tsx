@@ -153,7 +153,7 @@ export default function ProductsSection() {
 
       <InterestModal
         open={open}
-        onOpenChange={setOpen}
+        onClose={() => setOpen(false)}
         productTitle={selected?.title ?? "Produto"}
       />
     </section>
